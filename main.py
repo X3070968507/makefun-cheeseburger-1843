@@ -2,10 +2,12 @@
 
 import os
 
+# Classic build, amounts named: soft bun, thin patty, American cheese,
+# pickle chips, diced onion, ketchup and mustard -- nothing off-brief.
 RECIPE = (
-    "Toast a soft bun, sear a thin 45g beef patty with salt and pepper, "
-    "melt American cheese on top, then add pickles, diced onion, "
-    "ketchup and mustard."
+    "Toasted soft bun, thin 45g beef patty griddled with salt and pepper, "
+    "one slice melted American cheese, two pickle chips, diced onion, "
+    "ketchup, mustard."
 )
 MAX_CHARS = 160
 
@@ -16,15 +18,24 @@ def output_path():
     return os.path.join(os.getcwd(), "entry.txt")
 
 
+def validate(text):
+    assert 1 <= len(text) <= MAX_CHARS, len(text)
+    assert text.strip() == text and "\n" not in text
+    for word in ("bun", "beef patty", "American cheese", "pickle"):
+        assert word in text, word
+
+
 def main():
-    assert 1 <= len(RECIPE) <= MAX_CHARS, len(RECIPE)
-    assert "\n" not in RECIPE
+    validate(RECIPE)
     path = output_path()
     parent = os.path.dirname(path)
     if parent:
         os.makedirs(parent, exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(RECIPE)
+    # Read back so a truncated write fails here, not at the 160-char gate.
+    with open(path, encoding="utf-8") as fh:
+        assert fh.read() == RECIPE
     print(RECIPE)
 
 
