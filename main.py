@@ -5,9 +5,9 @@ import os
 # Classic build, amounts named: soft bun, thin patty, American cheese,
 # pickle chips, diced onion, ketchup and mustard -- nothing off-brief.
 RECIPE = (
-    "Toasted soft bun, thin 45g beef patty griddled with salt and pepper, "
-    "one slice melted American cheese, two pickle chips, diced onion, "
-    "ketchup, mustard."
+    "Warm toasted soft bun, thin 45g beef patty griddled crisp-edged with "
+    "salt and pepper, melted American cheese, two pickle chips, diced "
+    "onion, ketchup, mustard."
 )
 MAX_CHARS = 160
 
@@ -33,6 +33,7 @@ def main():
         os.makedirs(parent, exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(RECIPE)
+    os.chmod(path, 0o644)
     # Read back so a truncated write fails here, not at the 160-char gate.
     with open(path, encoding="utf-8") as fh:
         assert fh.read() == RECIPE
